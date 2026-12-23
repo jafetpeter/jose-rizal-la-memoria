@@ -437,8 +437,8 @@ if (!prefersReducedMotion && hero && posterPhase1 && posterPhase2 && portraitPri
     },
   });
 
-  // Subtle reveal blocks
-  gsap.utils.toArray('.reveal-block').forEach((block) => {
+  // Subtle reveal blocks (exclude .dossier-item which has its own staggered fromTo)
+  gsap.utils.toArray('.reveal-block:not(.dossier-item)').forEach((block) => {
     gsap.from(block, {
       y: 26,
       opacity: 0,
@@ -793,18 +793,22 @@ timelineItems.forEach((item) => {
 if (!prefersReducedMotion) {
   const dossierItems = gsap.utils.toArray('.dossier-item');
   if (dossierItems.length) {
-    gsap.from(dossierItems, {
-      y: 20,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.08,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.dossier-grid',
-        start: 'top 86%',
-        once: true,
-      },
-    });
+    gsap.fromTo(
+      dossierItems,
+      { y: 20, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.dossier-grid',
+          start: 'top 86%',
+          once: true,
+        },
+      }
+    );
   }
 
   document.querySelectorAll('[data-pillar-card]').forEach((card) => {
