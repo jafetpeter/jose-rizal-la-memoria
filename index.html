@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>José Rizal (1861–1896) — La Memoria</title>
+    <meta
+      name="description"
+      content="An interactive archival monograph honoring Dr. José Rizal — writer, physician, polymath, and national hero of the Philippines."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="José Rizal (1861–1896) — La Memoria" />
+    <meta property="og:description" content="An interactive archival monograph honoring Dr. José Rizal — writer, physician, polymath, and national hero of the Philippines." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/pillar-novels.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Masthead Navigation (bare editorial links, flush double-rule) -->
+    <header class="masthead" id="masthead">
+      <div class="masthead__wrap">
+        <div class="masthead__inner">
+          <a href="#top" class="masthead__brand" data-tick>
+            José Rizal <span class="masthead__years">1861–1896</span>
+          </a>
+
+          <nav class="masthead__nav" aria-label="Primary">
+            <a href="#life" class="masthead__link" data-tick>Life</a>
+            <a href="#voyages" class="masthead__link" data-tick>Voyages</a>
+            <a href="#works" class="masthead__link" data-tick>Pillars</a>
+            <a href="#timeline" class="masthead__link" data-tick>Timeline</a>
+            <a href="#legacy" class="masthead__link" data-tick>Legacy</a>
+            <button
+              type="button"
+              class="masthead__sound"
+              id="soundToggle"
+              aria-pressed="false"
+              data-tick
+              data-cursor="LISTEN"
+            >
+              Sound: Off
+            </button>
+          </nav>
+        </div>
+        <div class="masthead__rules" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ACT 1: Poster-Scale 2.5D Hero Runway + Mid-Scroll Portrait Transformation -->
+      <section class="hero" id="hero" aria-label="José Rizal Interactive Hero">
+        <div class="hero__stage" id="heroStage">
+          <!-- Real 19th-century architectural photography backdrop (cross-dissolves on scroll) -->
+          <div class="hero__backdrop" id="heroBackdrop" aria-hidden="true">
+            <img
+              src="/images/voyages/madrid.jpg"
+              alt=""
+              class="hero__bg-photo hero__bg-photo--primary"
+              id="heroBgPrimary"
+              fetchpriority="high"
+            />
+            <img
+              src="/images/voyages/heidelberg.jpg"
+              alt=""
+              class="hero__bg-photo hero__bg-photo--alt"
+              id="heroBgAlt"
+            />
+          </div>
+
+          <!-- Deep crimson-mahogany cinema vignette + golden-hour diagonal light shaft -->
+          <div class="hero__atmosphere" aria-hidden="true">
+            <div class="hero__vignette"></div>
+            <div class="hero__light-shaft" id="heroLightShaft"></div>
+          </div>
+
+          <!-- Subtle left vertical chapter rail (Archival Cinema signature) -->
+          <div class="hero__rail" aria-hidden="true">
+            <span class="hero__rail-num">01</span>
+            <div class="hero__rail-track">
+              <div class="hero__rail-marker" id="heroRailMarker"></div>
+            </div>
+            <span class="hero__rail-num">02</span>
+          </div>
+
+          <!-- Quiet archival eyebrow -->
+          <div class="hero__eyebrow-top" id="heroTopEyebrow" aria-hidden="true">
+            <span class="hero__baybayin">ᜇᜒᜐᜎ᜔</span>
+            <span>Calamba to Bagumbayan · 1861–1896</span>
+          </div>
+
+          <!-- Soft antique-gold lamp halo that blooms during Berlin variant swap -->
+          <div class="hero__lamp-halo" id="heroLampHalo" aria-hidden="true"></div>
+
+          <!-- Back Layer (z=1): Monumental Flanking Poster Typography (100% legible!) -->
+          <div class="hero__type-layer" aria-hidden="true">
+            <div class="hero__poster-group" id="posterPhase1">
+              <div class="hero__flank-row">
+                <div class="hero__poster-mask hero__poster-mask--left">
+                  <div class="hero__poster-word hero__poster-word--top" id="posterTop">JOSÉ</div>
+                </div>
+                <div class="hero__poster-mask hero__poster-mask--right">
+                  <div class="hero__poster-word hero__poster-word--bottom" id="posterBottom">RIZAL</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__poster-group hero__poster-group--alt" id="posterPhase2">
+              <div class="hero__poster-years" id="posterYears">The Ilustrado</div>
+              <div class="hero__flank-row">
+                <div class="hero__poster-mask hero__poster-mask--left">
+                  <div class="hero__poster-word hero__poster-word--alt" id="posterAltLeft">1861</div>
+                </div>
+                <div class="hero__poster-mask hero__poster-mask--right">
+                  <div class="hero__poster-word hero__poster-word--alt" id="posterAltRight">1896</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessible primary heading -->
+          <h1 class="sr-only">José Rizal (1861–1896) — Writer, Physician, Ilustrado, and National Hero of the Philippines</h1>
+
+          <!-- Mid Layer (z=3): Dual Woodcut Bust Portraits (Variant 1 → Variant 2 on scroll!) -->
+          <div class="hero__portrait-wrap" id="heroPortraitWrap">
+            <img
+              src="/images/rizal-hero.png"
+              alt="Editorial woodcut bust portrait of Dr. José Rizal wearing an Ilustrado coat and cravat"
+              class="hero__portrait hero__portrait--primary"
+              id="heroPortraitPrimary"
+              width="627"
+              height="775"
+              fetchpriority="high"
+            />
+            <img
+              src="/images/rizal-hero-alt.png"
+              alt="Editorial woodcut bust portrait of Dr. José Rizal in a winter European overcoat holding a glowing oil lamp"
+              class="hero__portrait hero__portrait--alt"
+              id="heroPortraitAlt"
+              width="627"
+              height="775"
+            />
+          </div>
+
+          <!-- Front Depth Layer (z=4, desktop only): Synced semi-transparent outline stroke over Rizal -->
+          <div class="hero__type-layer hero__type-layer--front" id="heroTypeFront" aria-hidden="true">
+            <div class="hero__poster-group" id="posterPhase1Front">
+              <div class="hero__flank-row">
+                <div class="hero__poster-mask hero__poster-mask--left">
+                  <div class="hero__poster-word hero__poster-word--top" id="posterTopFront">JOSÉ</div>
+                </div>
+                <div class="hero__poster-mask hero__poster-mask--right">
+                  <div class="hero__poster-word hero__poster-word--bottom" id="posterBottomFront">RIZAL</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__poster-group hero__poster-group--alt" id="posterPhase2Front">
+              <div class="hero__flank-row">
+                <div class="hero__poster-mask hero__poster-mask--left">
+                  <div class="hero__poster-word hero__poster-word--alt" id="posterAltLeftFront">1861</div>
+                </div>
+                <div class="hero__poster-mask hero__poster-mask--right">
+                  <div class="hero__poster-word hero__poster-word--alt" id="posterAltRightFront">1896</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foreground Layer (z=4): Subtle Atmospheric Golden Dust Motes -->
+          <div class="hero__motes" aria-hidden="true">
+            <span class="mote mote--1" data-speed="1.2"></span>
+            <span class="mote mote--2" data-speed="1.7"></span>
+            <span class="mote mote--3" data-speed="0.9"></span>
+            <span class="mote mote--4" data-speed="1.5"></span>
+            <span class="mote mote--5" data-speed="1.9"></span>
+          </div>
+
+          <!-- Bottom Bar (z=4): Dynamic Chapter Label + Progress Line + Scroll Cue -->
+          <div class="hero__foot">
+            <div class="hero__phase-meta">
+              <span class="hero__phase-label" id="heroPhaseLabel">01 / 02 — Calamba to Madrid</span>
+              <p class="hero__quote" id="heroPhaseQuote">
+                “Ang hindi marunong lumingon sa pinanggalingan ay hindi makararating sa paroroonan.”
+              </p>
+            </div>
+
+            <div class="hero__progress-track" aria-hidden="true">
+              <div class="hero__progress-fill" id="heroProgressFill"></div>
+            </div>
+
+            <a href="#life" class="hero__scroll-cue" data-tick data-cursor="SCROLL">
+              <span>Scroll</span>
+              <span class="hero__arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHROMATIC DISSOLVE BRIDGE: Crimson → Manila Parchment + 8-Ray Sun Crest -->
+      <section class="hero-dissolve" aria-hidden="true">
+        <div class="crest-wrap">
+          <svg class="sun-crest" id="sunCrest" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="#F5EFE2" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 5" />
+            <g fill="#F5EFE2">
+              <path d="M100 10 L108 58 L100 68 L92 58 Z" />
+              <path d="M100 190 L108 142 L100 132 L92 142 Z" />
+              <path d="M10 100 L58 92 L68 100 L58 108 Z" />
+              <path d="M190 100 L142 92 L132 100 L142 108 Z" />
+              <path d="M36 36 L75 64 L73 75 L64 75 Z" />
+              <path d="M164 164 L125 136 L127 125 L136 125 Z" />
+              <path d="M164 36 L136 75 L125 75 L127 64 Z" />
+              <path d="M36 164 L64 125 L75 125 L73 136 Z" />
+            </g>
+            <circle cx="100" cy="100" r="24" fill="#8C1C18" stroke="#F5EFE2" stroke-width="2" />
+            <circle cx="100" cy="100" r="6" fill="#F5EFE2" />
+          </svg>
+          <p class="crest-caption">[ La Memoria · Archival Monograph ]</p>
+        </div>
+      </section>
+
+      <!-- ACT 2: Archival Thesis & 12-Column Dossier -->
+      <section class="act-life" id="life">
+        <div class="editorial-shell">
+          <div class="section-sweep">
+            <p class="section-kicker reveal-block">Act II · The</p>
+            <div class="sweep-mask">
+              <h2 class="sweep-word">POLYMATH</h2>
+            </div>
+          </div>
+
+          <div class="broadsheet-frame reveal-block">
+            <div class="broadsheet-frame__inner">
+              <h3 class="thesis-heading">
+                A physician who cured with light, and a novelist who awakened an entire archipelago with ink.
+              </h3>
+              <p class="thesis-body">
+                In just thirty-five years, José Protacio Rizal Mercado y Alonso Realonda traveled from the shores of Laguna de Bay to the printing presses of Berlin—leaving behind novels, poems, sketches, and letters that gave the Filipino people a mirror and a voice.
+              </p>
+            </div>
+          </div>
+
+          <dl class="dossier-grid">
+            <div class="dossier-item dossier-item--span3 reveal-block">
+              <dt class="dossier-label">Born</dt>
+              <dd class="dossier-value">June 19, 1861</dd>
+              <dd class="dossier-note">Calamba, Laguna</dd>
+            </div>
+            <div class="dossier-item dossier-item--span3 reveal-block">
+              <dt class="dossier-label">Major Novels</dt>
+              <dd class="dossier-value">Noli &amp; El Fili</dd>
+              <dd class="dossier-note">Berlin, 1887 · Ghent, 1891</dd>
+            </div>
+            <div class="dossier-item dossier-item--span3 reveal-block">
+              <dt class="dossier-label">Languages</dt>
+              <dd class="dossier-value">22 Spoken</dd>
+              <dd class="dossier-note">Tagalog, Spanish, German &amp; more</dd>
+            </div>
+            <div class="dossier-item dossier-item--span3 reveal-block">
+              <dt class="dossier-label">Final Dawn</dt>
+              <dd class="dossier-value">Dec 30, 1896</dd>
+              <dd class="dossier-note">Bagumbayan, Manila</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ACT 3: Scroll-Driven Pinned Full-Bleed Photography Cinema (7 Rizal Locations) -->
+      <section class="act-voyages" id="voyages" aria-labelledby="voyageCity">
+        <div class="voyages-stage" id="voyagesStage">
+          <!-- Full-bleed cross-dissolving photography backdrop -->
+          <div class="voyages-bg-stack" id="voyagesBgStack" aria-hidden="true">
+            <img class="voyage-bg is-active" data-city-idx="0" src="/images/voyages/calamba.jpg" alt="" decoding="async" />
+            <img class="voyage-bg" data-city-idx="1" src="/images/voyages/madrid.jpg" alt="" decoding="async" />
+            <img class="voyage-bg" data-city-idx="2" src="/images/voyages/paris.jpg" alt="" decoding="async" />
+            <img class="voyage-bg" data-city-idx="3" src="/images/voyages/heidelberg.jpg" alt="" decoding="async" />
+            <img class="voyage-bg" data-city-idx="4" src="/images/voyages/berlin.jpg" alt="" decoding="async" />
+            <img class="voyage-bg" data-city-idx="5" src="/images/voyages/dapitan.jpg" alt="" decoding="async" />
+            <img class="voyage-bg" data-city-idx="6" src="/images/voyages/bagumbayan.jpg" alt="" decoding="async" />
+          </div>
+
+          <!-- Moody crimson-sepia cinema grade & readability scrim -->
+          <div class="voyages-scrim" aria-hidden="true"></div>
+
+          <!-- Editorial Overlay -->
+          <div class="voyages-overlay editorial-shell">
+            <div class="voyages-top">
+              <p class="voyages-kicker">Act III · Global Voyages</p>
+              <div class="voyages-progress-wrap">
+                <div class="voyages-progress-track" aria-hidden="true">
+                  <div class="voyages-progress-fill" id="voyagesProgressFill"></div>
+                </div>
+                <span class="voyages-counter" id="voyagesCounter">01 / 07</span>
+              </div>
+            </div>
+
+            <div class="voyages-detail" id="voyageDetail">
+              <p class="voyages-detail__year" id="voyageYear">1861</p>
+              <h2 class="voyages-detail__city" id="voyageCity">Calamba, Laguna</h2>
+              <p class="voyages-detail__copy" id="voyageCopy">
+                Born beneath Mount Makiling beside Laguna de Bay—where his mother Teodora Alonso sparked his love of poetry, sketching, and the dignity of the Tagalog tongue.
+              </p>
+              <p class="voyages-detail__note" id="voyageNote">Origin · Childhood &amp; First Verses</p>
+            </div>
+
+            <nav class="voyages-bottom" aria-label="Cities in Rizal's journey">
+              <span class="voyages-swipe-hint" aria-hidden="true">Swipe cities →</span>
+              <div class="voyages-tabs" id="voyageTabs" role="tablist"></div>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 4: Two Monumental Bespoke Woodcut Art Plates -->
+      <section class="act-pillars" id="works" aria-labelledby="pillarsHeading">
+        <div class="editorial-shell">
+          <div class="section-sweep">
+            <p class="section-kicker reveal-block">Act IV · Two Enduring</p>
+            <div class="sweep-mask">
+              <h2 id="pillarsHeading" class="sweep-word">PILLARS</h2>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card reveal-block" data-pillar-card data-tick data-cursor="VIEW">
+              <div class="pillar-card__inner">
+                <div class="pillar-art">
+                  <img
+                    src="/images/pillar-novels.jpg"
+                    alt="Woodcut print of an open 19th-century novel, quill pen, inkwell, sampaguita blossom, and glowing oil lamp"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="pillar-meta">
+                  <span class="pillar-num">01</span>
+                  <h3 class="pillar-title">The Pen &amp; The Lamp</h3>
+                  <p class="pillar-desc"><em>Noli Me Tángere</em> (1887), <em>El Filibusterismo</em> (1891), and <em>Mi Último Adiós</em>—how a physician’s quiet wit, moral courage, and ink awakened an entire archipelago.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="pillar-card reveal-block" data-pillar-card data-tick data-cursor="VIEW">
+              <div class="pillar-card__inner">
+                <div class="pillar-art">
+                  <img
+                    src="/images/pillar-voyage.jpg"
+                    alt="Woodcut print of a 19th-century steamship sailing through carved waves beneath a compass rose between Europe and the Philippines"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="pillar-meta">
+                  <span class="pillar-num">02</span>
+                  <h3 class="pillar-title">The Global Polymath</h3>
+                  <p class="pillar-desc">Across Madrid, Paris, Heidelberg, Berlin, and four years of exile in Dapitan—twenty-two languages, ophthalmology, free schooling, and a living blueprint for nationhood.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 5: Pivotal Moments Inverting Timeline (With Art Plates + Hover Preview!) -->
+      <section class="act-timeline" id="timeline" aria-labelledby="timelineHeading">
+        <div class="editorial-shell">
+          <div class="section-sweep">
+            <p class="section-kicker reveal-block">Act V · Pivotal</p>
+            <div class="sweep-mask">
+              <h2 id="timelineHeading" class="sweep-word">MOMENTS</h2>
+            </div>
+          </div>
+
+          <div class="timeline-list" role="list">
+            <article class="timeline-item is-open" data-timeline-item data-preview="/images/voyages/calamba.jpg">
+              <button type="button" class="timeline-trigger" aria-expanded="true" aria-controls="panel-1861" data-tick data-cursor="OPEN">
+                <span class="timeline-year">1861</span>
+                <span class="timeline-name">Calamba Awakening</span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-panel" id="panel-1861">
+                <div class="timeline-panel__inner">
+                  <div class="timeline-panel__grid">
+                    <div class="timeline-text-col">
+                      <p class="timeline-copy">
+                        Born the seventh of eleven children beside Mount Makiling. Taught to read by his mother, Teodora Alonso, Rizal composed his earliest poems and sculpted clay figures before ever leaving Laguna.
+                      </p>
+                      <p class="timeline-aside">Place · Calamba, Laguna &nbsp;·&nbsp; June 19, 1861</p>
+                    </div>
+                    <div class="timeline-plate">
+                      <img class="is-photo" src="/images/voyages/calamba.jpg" alt="Golden sunrise over Laguna de Bay near Calamba" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item" data-timeline-item data-preview="/images/pillar-voyage.jpg">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="panel-1882" data-tick data-cursor="OPEN">
+                <span class="timeline-year">1882</span>
+                <span class="timeline-name">First Voyage to Europe</span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-panel" id="panel-1882">
+                <div class="timeline-panel__inner">
+                  <div class="timeline-panel__grid">
+                    <div class="timeline-text-col">
+                      <p class="timeline-copy">
+                        Sailing secretly from Manila aboard the <em>Salvadora</em>, Rizal arrived in Spain to study medicine and philosophy—joining young Filipinos who shaped the Propaganda Movement through <em>La Solidaridad</em>.
+                      </p>
+                      <p class="timeline-aside">Route · Manila → Madrid &nbsp;·&nbsp; May 1882</p>
+                    </div>
+                    <div class="timeline-plate">
+                      <img src="/images/pillar-voyage.jpg" alt="19th-century steamship voyage woodcut" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item" data-timeline-item data-preview="/images/pillar-novels.jpg">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="panel-1887" data-tick data-cursor="OPEN">
+                <span class="timeline-year">1887</span>
+                <span class="timeline-name">Noli Me Tángere in Berlin</span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-panel" id="panel-1887">
+                <div class="timeline-panel__inner">
+                  <div class="timeline-panel__grid">
+                    <div class="timeline-text-col">
+                      <p class="timeline-copy">
+                        Working through bitter winter nights in Berlin with help from Máximo Viola, Rizal printed 2,000 copies of his first novel—exposing colonial injustice with tenderness, humor, and unmistakable clarity.
+                      </p>
+                      <p class="timeline-aside">Place · Berlin, Germany &nbsp;·&nbsp; 2,000 First-Edition Copies</p>
+                    </div>
+                    <div class="timeline-plate">
+                      <img src="/images/pillar-novels.jpg" alt="Open novel, quill pen, and glowing oil lamp woodcut" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item" data-timeline-item data-preview="/images/voyages/dapitan.jpg">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="panel-1892" data-tick data-cursor="OPEN">
+                <span class="timeline-year">1892</span>
+                <span class="timeline-name">Four Years in Dapitan</span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-panel" id="panel-1892">
+                <div class="timeline-panel__inner">
+                  <div class="timeline-panel__grid">
+                    <div class="timeline-text-col">
+                      <p class="timeline-copy">
+                        Exiled to northern Mindanao, Rizal proved reform begins in daily craft—opening a tuition-free school, performing eye surgery, engineering a town aqueduct, and cataloging new botanical and animal species.
+                      </p>
+                      <p class="timeline-aside">Place · Dapitan, Zamboanga &nbsp;·&nbsp; 1892–1896</p>
+                    </div>
+                    <div class="timeline-plate">
+                      <img class="is-photo" src="/images/voyages/dapitan.jpg" alt="Dapitan Sunset Boulevard coastline in Zamboanga del Norte" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline-item" data-timeline-item data-preview="/images/voyages/bagumbayan.jpg">
+              <button type="button" class="timeline-trigger" aria-expanded="false" aria-controls="panel-1896" data-tick data-cursor="OPEN">
+                <span class="timeline-year">1896</span>
+                <span class="timeline-name">Dawn at Bagumbayan</span>
+                <span class="timeline-icon" aria-hidden="true"></span>
+              </button>
+              <div class="timeline-panel" id="panel-1896">
+                <div class="timeline-panel__inner">
+                  <div class="timeline-panel__grid">
+                    <div class="timeline-text-col">
+                      <p class="timeline-copy">
+                        On the morning of December 30, Rizal walked calmly to Bagumbayan field after tucking <em>Mi Último Adiós</em> inside an alcohol lamp for his sister Trinidad. His pulse stayed steady—his legacy permanent.
+                      </p>
+                      <p class="timeline-aside">Place · Luneta, Manila &nbsp;·&nbsp; Dec 30, 1896 · 7:03 AM</p>
+                    </div>
+                    <div class="timeline-plate">
+                      <img class="is-photo" src="/images/voyages/bagumbayan.jpg" alt="Manila Intramuros and Luneta trees at dawn" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Basement-Style Hover Preview Plate for Closed Timeline Rows -->
+      <div class="hover-preview" id="hoverPreview" aria-hidden="true">
+        <img id="hoverPreviewImg" src="/images/pillar-novels.jpg" alt="" />
+      </div>
+
+      <!-- ACT 6: Nocturnal Closing Bookend — Mi Último Adiós / Bagumbayan Dawn -->
+      <section class="act-legacy" id="legacy" aria-labelledby="legacyHeading">
+        <div class="dawn-backdrop" aria-hidden="true">
+          <div class="dawn-glow" id="dawnGlow"></div>
+          <svg class="dawn-rays" id="dawnRays" viewBox="0 0 600 600" fill="none">
+            <g stroke="#D4A853" stroke-opacity="0.22" stroke-width="1">
+              <line x1="300" y1="300" x2="300" y2="0" />
+              <line x1="300" y1="300" x2="520" y2="80" />
+              <line x1="300" y1="300" x2="600" y2="300" />
+              <line x1="300" y1="300" x2="80" y2="80" />
+              <line x1="300" y1="300" x2="0" y2="300" />
+              <line x1="300" y1="300" x2="180" y2="20" />
+              <line x1="300" y1="300" x2="420" y2="20" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="editorial-shell legacy-shell">
+          <p class="section-kicker section-kicker--gold reveal-block">Act VI · December 30, 1896</p>
+          <h2 id="legacyHeading" class="legacy-title reveal-block">Mi Último Adiós</h2>
+
+          <div class="poem-grid reveal-block">
+            <blockquote class="poem-stanza poem-stanza--es">
+              “¡Adiós, Patria adorada, región del sol querida,<br />
+              Perla del mar de Oriente, nuestro perdido Edén!<br />
+              A darte voy alegre la triste mustia vida,<br />
+              Y fuera más brillante, más fresca, más florida,<br />
+              También por ti la diera, la diera por tu bien.”
+            </blockquote>
+
+            <blockquote class="poem-stanza poem-stanza--en">
+              “Farewell, beloved Fatherland, realm by the sun caressed,<br />
+              Pearl of the Orient Seas, our Eden lost to night!<br />
+              Gladly I give to you this shadowed, weary life—<br />
+              And were it brighter, fresher, blooming fuller still,<br />
+              Still I would lay it down to make your morning bright.”
+            </blockquote>
+          </div>
+
+          <div class="legacy-coda reveal-block">
+            <p class="legacy-coda__line">“Morir es descansar.”</p>
+            <p class="legacy-coda__sub">To die is to rest — and in remembering, a nation stays awake.</p>
+          </div>
+
+          <footer class="final-footer">
+            <div>
+              <span class="final-footer__brand">La Memoria</span>
+              <span class="final-footer__note">A tribute to Dr. José Protacio Rizal (1861–1896) for the Filipino people.</span>
+            </div>
+            <a href="#top" class="final-footer__top" data-tick>Back to Top ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <div class="custom-cursor" id="customCursor" aria-hidden="true">
+      <span class="custom-cursor__label" id="customCursorLabel"></span>
+    </div>
+    <audio id="bgMusic" src="/audio/romance.ogg" loop preload="none"></audio>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
