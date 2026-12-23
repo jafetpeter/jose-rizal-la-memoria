@@ -790,36 +790,186 @@ if (!prefersReducedMotion) {
 }
 
 /* --------------------------------------------------------------------------
-   Subtle Desktop Custom Cursor with Contextual Labels (Lusion / Basement)
+   Option B: Quill Ink Trail Custom Cursor & Archival Stamp Hover
    -------------------------------------------------------------------------- */
-const customCursor = document.getElementById('customCursor');
-const customCursorLabel = document.getElementById('customCursorLabel');
-if (customCursor && customCursorLabel && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-  gsap.set(customCursor, { xPercent: -50, yPercent: -50 });
-  const cX = gsap.quickTo(customCursor, 'x', { duration: 0.22, ease: 'power3.out' });
-  const cY = gsap.quickTo(customCursor, 'y', { duration: 0.22, ease: 'power3.out' });
+const quillCanvas = document.getElementById('quillCursor');
+if (quillCanvas && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  const ctx = quillCanvas.getContext('2d');
+  if (ctx) {
+    document.documentElement.classList.add('has-quill-cursor');
 
-  window.addEventListener('pointermove', (e) => {
-    customCursor.classList.add('is-visible');
-    cX(e.clientX);
-    cY(e.clientY);
-  });
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+    let inside = false;
+    let targetX = -100;
+    let targetY = -100;
+    let cx = -100;
+    let cy = -100;
+    let hoverLabel = '';
+    let hoverAmt = 0;
+    let onDark = true;
+    let rafId = null;
+    const trail = [];
 
-  document.documentElement.addEventListener('pointerleave', () => {
-    customCursor.classList.remove('is-visible', 'is-labeled');
-  });
+    function resizeQuill() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      quillCanvas.width = Math.round(vw * dpr);
+      quillCanvas.height = Math.round(vh * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-  document.addEventListener('pointerover', (e) => {
-    const target = e.target.closest('[data-cursor]');
-    if (!target) return;
-    customCursorLabel.textContent = target.dataset.cursor || '';
-    customCursor.classList.add('is-labeled');
-  });
+    resizeQuill();
+    window.addEventListener('resize', resizeQuill, { passive: true });
 
-  document.addEventListener('pointerout', (e) => {
-    const target = e.target.closest('[data-cursor]');
-    if (!target) return;
-    if (e.relatedTarget && target.contains(e.relatedTarget)) return;
-    customCursor.classList.remove('is-labeled');
-  });
+    function scheduleFrame() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(renderQuill);
+      }
+    }
+
+    function detectDarkSurface(el) {
+      if (!el || typeof el.closest !== 'function') return false;
+      return Boolean(
+        el.closest('#hero, .hero-dissolve, #voyages, #legacy, .timeline-item.is-open, .masthead:not(.is-parchment)')
+      );
+    }
+
+    function renderQuill() {
+      rafId = null;
+      ctx.clearRect(0, 0, vw, vh);
+
+      if (!inside) {
+        trail.length = 0;
+        return;
+      }
+
+      cx += (targetX - cx) * 0.28;
+      cy += (targetY - cy) * 0.28;
+      const targetHover = hoverLabel ? 1 : 0;
+      hoverAmt += (targetHover - hoverAmt) * 0.18;
+
+      const dist = Math.hypot(targetX - cx, targetY - cy);
+      if (dist > 0.35 || trail.length === 0) {
+        trail.unshift({ x: cx, y: cy });
+        if (trail.length > 12) trail.pop();
+      } else if (trail.length > 0) {
+        trail.pop();
+      }
+
+      const primaryInk = onDark ? '#D4A853' : '#8C1C18';
+      const slitColor = onDark ? '#F5EFE2' : '#1A1410';
+
+      // Whisper-soft fading ink ribbon trail
+      if (trail.length > 1) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < trail.length - 1; i++) {
+          const p0 = trail[i];
+          const p1 = trail[i + 1];
+          const fade = 1 - i / trail.length;
+          const alpha = fade * 0.44 * (1 - hoverAmt * 0.45);
+          ctx.strokeStyle = onDark
+            ? `rgba(212, 168, 83, ${alpha})`
+            : `rgba(140, 28, 24, ${alpha})`;
+          ctx.lineWidth = Math.max(0.6, fade * 3.0);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Angled brass fountain nib when idle
+      if (hoverAmt < 0.96) {
+        ctx.save();
+        ctx.globalAlpha = 1 - hoverAmt;
+        ctx.rotate(-0.68);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-5, 13);
+        ctx.lineTo(0, 10.5);
+        ctx.lineTo(5, 13);
+        ctx.closePath();
+        ctx.fillStyle = primaryInk;
+        ctx.fill();
+        ctx.strokeStyle = slitColor;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(0, 1.5);
+        ctx.lineTo(0, 7.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Sharp 0px double-rule crimson archival stamp on hover
+      if (hoverAmt > 0.04) {
+        const w = 18 + (76 - 18) * hoverAmt;
+        const h = 14 + (28 - 14) * hoverAmt;
+        ctx.globalAlpha = hoverAmt;
+        ctx.fillStyle = '#8C1C18';
+        ctx.fillRect(-w / 2, -h / 2, w, h);
+        ctx.strokeStyle = '#F5EFE2';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-w / 2 + 2.5, -h / 2 + 2.5, w - 5, h - 5);
+        if (hoverLabel && hoverAmt > 0.35) {
+          ctx.fillStyle = '#F5EFE2';
+          ctx.font = '700 10px "DM Sans", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(hoverLabel.toUpperCase(), 0, 0.5);
+        }
+      }
+
+      ctx.restore();
+
+      // Idle-pausing rAF: stop when nib, hover transition, and ink trail settle
+      const hoverDiff = Math.abs(targetHover - hoverAmt);
+      if (dist >= 0.25 || hoverDiff >= 0.01 || trail.length > 0) {
+        scheduleFrame();
+      }
+    }
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!inside) {
+          cx = e.clientX;
+          cy = e.clientY;
+        }
+        inside = true;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        onDark = detectDarkSurface(e.target);
+        scheduleFrame();
+      },
+      { passive: true }
+    );
+
+    document.documentElement.addEventListener('pointerleave', () => {
+      inside = false;
+      hoverLabel = '';
+      scheduleFrame();
+    });
+
+    document.addEventListener('pointerover', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+      if (!target) return;
+      hoverLabel = target.dataset.cursor || '';
+      scheduleFrame();
+    });
+
+    document.addEventListener('pointerout', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-cursor]') : null;
+      if (!target) return;
+      if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+      hoverLabel = '';
+      scheduleFrame();
+    });
+  }
 }

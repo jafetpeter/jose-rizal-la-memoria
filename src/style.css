@@ -1575,55 +1575,27 @@ button {
   }
 }
 
-/* Subtle Desktop Custom Cursor (pointer: fine only) */
-.custom-cursor {
+/* Option B: Quill Ink Trail Custom Cursor (fine pointer desktop only) */
+.quill-cursor {
   display: none;
 }
 
 @media (pointer: fine) {
-  .custom-cursor {
+  html.has-quill-cursor,
+  html.has-quill-cursor a,
+  html.has-quill-cursor button,
+  html.has-quill-cursor [data-cursor] {
+    cursor: none;
+  }
+
+  .quill-cursor {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
     z-index: 80;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 14px;
-    height: 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(212, 168, 83, 0.85);
-    background: rgba(212, 168, 83, 0.18);
+    display: block;
     pointer-events: none;
-    opacity: 0;
-    transition: width 260ms var(--ease-expo), height 260ms var(--ease-expo), background-color 240ms ease, opacity 220ms ease;
-    will-change: transform;
-  }
-
-  .custom-cursor.is-visible {
-    opacity: 1;
-  }
-
-  .custom-cursor.is-labeled {
-    width: 64px;
-    height: 64px;
-    background: rgba(22, 5, 5, 0.82);
-    border-color: var(--gold);
-  }
-
-  .custom-cursor__label {
-    font-family: var(--font-body);
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--parchment);
-    opacity: 0;
-    transition: opacity 180ms ease;
-  }
-
-  .custom-cursor.is-labeled .custom-cursor__label {
-    opacity: 1;
   }
 }
 
