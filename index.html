@@ -39,6 +39,17 @@
             <a href="#legacy" class="masthead__link" data-tick>Legacy</a>
             <button
               type="button"
+              class="masthead__lang"
+              id="langToggle"
+              aria-label="Switch language between English and Filipino"
+              aria-pressed="false"
+              data-tick
+              data-cursor="SWITCH"
+            >
+              FIL
+            </button>
+            <button
+              type="button"
               class="masthead__sound"
               id="soundToggle"
               aria-pressed="false"
@@ -306,6 +317,10 @@
               <p class="voyages-detail__copy" id="voyageCopy">
                 Born beneath Mount Makiling beside Laguna de Bay—where his mother Teodora Alonso sparked his love of poetry, sketching, and the dignity of the Tagalog tongue.
               </p>
+              <p class="voyages-detail__work" id="voyageWork">
+                <span class="voyages-detail__work-label" id="voyageWorkLabel">Key Work</span>
+                <span id="voyageWorkText">Childhood verses &amp; clay sculptures beside Laguna de Bay</span>
+              </p>
               <p class="voyages-detail__note" id="voyageNote">Origin · Childhood &amp; First Verses</p>
             </div>
 
@@ -328,7 +343,7 @@
           </div>
 
           <div class="pillars-grid">
-            <article class="pillar-card reveal-block" data-pillar-card data-tick data-cursor="VIEW">
+            <article class="pillar-card reveal-block" data-pillar-card data-dossier="pen" role="button" tabindex="0" data-tick data-cursor="VIEW">
               <div class="pillar-card__inner">
                 <div class="pillar-art">
                   <img
@@ -344,11 +359,12 @@
                   <span class="pillar-num">01</span>
                   <h3 class="pillar-title">The Pen &amp; The Lamp</h3>
                   <p class="pillar-desc"><em>Noli Me Tángere</em> (1887), <em>El Filibusterismo</em> (1891), and <em>Mi Último Adiós</em>—how a physician’s quiet wit, moral courage, and ink awakened an entire archipelago.</p>
+                  <span class="pillar-cta">Read Archival Dossier →</span>
                 </div>
               </div>
             </article>
 
-            <article class="pillar-card reveal-block" data-pillar-card data-tick data-cursor="VIEW">
+            <article class="pillar-card reveal-block" data-pillar-card data-dossier="polymath" role="button" tabindex="0" data-tick data-cursor="VIEW">
               <div class="pillar-card__inner">
                 <div class="pillar-art">
                   <img
@@ -364,6 +380,7 @@
                   <span class="pillar-num">02</span>
                   <h3 class="pillar-title">The Global Polymath</h3>
                   <p class="pillar-desc">Across Madrid, Paris, Heidelberg, Berlin, and four years of exile in Dapitan—twenty-two languages, ophthalmology, free schooling, and a living blueprint for nationhood.</p>
+                  <span class="pillar-cta">Read Archival Dossier →</span>
                 </div>
               </div>
             </article>
@@ -560,6 +577,18 @@
       </section>
     </main>
 
+    <div class="dossier-drawer" id="dossierDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <div class="dossier-drawer__backdrop" data-drawer-close></div>
+      <aside class="dossier-drawer__panel" data-lenis-prevent>
+        <div class="dossier-drawer__head">
+          <span class="dossier-drawer__kicker" id="drawerKicker">Archival Dossier</span>
+          <button type="button" class="dossier-drawer__close" id="drawerClose" data-drawer-close data-tick data-cursor="CLOSE">
+            Close ×
+          </button>
+        </div>
+        <div class="dossier-drawer__body" id="drawerBody"></div>
+      </aside>
+    </div>
     <canvas class="quill-cursor" id="quillCursor" aria-hidden="true"></canvas>
     <audio id="bgMusic" src="/audio/romance.ogg" loop preload="none"></audio>
     <script type="module" src="/src/main.js"></script>

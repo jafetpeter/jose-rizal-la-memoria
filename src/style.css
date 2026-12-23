@@ -158,13 +158,16 @@ button {
 }
 
 .masthead__link,
+.masthead__lang,
 .masthead__sound {
   position: relative;
   padding: 0.2rem 0;
   white-space: nowrap;
+  text-transform: uppercase;
 }
 
 .masthead__link::after,
+.masthead__lang::after,
 .masthead__sound::after {
   content: "";
   position: absolute;
@@ -179,10 +182,20 @@ button {
 }
 
 .masthead__link:hover::after,
+.masthead__lang:hover::after,
+.masthead__lang[aria-pressed="true"]::after,
 .masthead__sound:hover::after,
 .masthead__sound[aria-pressed="true"]::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.masthead__lang {
+  color: var(--gold);
+}
+
+.masthead.is-parchment .masthead__lang {
+  color: var(--crimson);
 }
 
 /* ==========================================================================
@@ -922,11 +935,34 @@ button {
 }
 
 .voyages-detail__copy {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.15rem;
   font-size: clamp(1rem, 1.28vw, 1.16rem);
   line-height: 1.65;
   color: rgba(245, 239, 226, 0.92);
   max-width: 48ch;
+}
+
+.voyages-detail__work {
+  margin: 0 0 1.2rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  line-height: 1.45;
+  color: rgba(245, 239, 226, 0.95);
+  max-width: 46ch;
+}
+
+.voyages-detail__work-label {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.18rem;
 }
 
 .voyages-detail__note {
@@ -1001,7 +1037,13 @@ button {
 .pillar-card {
   border: 1px solid var(--crimson);
   padding: 5px;
+  cursor: pointer;
   transition: transform 380ms var(--ease-expo);
+}
+
+.pillar-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
 .pillar-card:hover {
@@ -1074,6 +1116,220 @@ button {
   font-size: 0.94rem;
   line-height: 1.58;
   color: var(--sepia);
+}
+
+.pillar-cta {
+  grid-column: 2;
+  margin-top: 0.7rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 260ms var(--ease-expo);
+}
+
+.pillar-card:hover .pillar-cta {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Archival Reading Drawer (Act 4 Progressive Disclosure)
+   ========================================================================== */
+
+.dossier-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.dossier-drawer[hidden] {
+  display: none;
+}
+
+.dossier-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 4, 4, 0.72);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-expo);
+}
+
+.dossier-drawer.is-open {
+  pointer-events: auto;
+}
+
+.dossier-drawer.is-open .dossier-drawer__backdrop {
+  opacity: 1;
+}
+
+.dossier-drawer__panel {
+  position: relative;
+  z-index: 1;
+  width: min(680px, 100vw);
+  height: 100dvh;
+  background: var(--parchment);
+  color: var(--ink);
+  border-left: 2px solid var(--crimson);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 420ms var(--ease-expo);
+  box-shadow: -24px 0 60px rgba(10, 2, 2, 0.42);
+}
+
+.dossier-drawer.is-open .dossier-drawer__panel {
+  transform: translateX(0);
+}
+
+.dossier-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1.25rem, 3.5vw, 2.25rem);
+  border-bottom: 1px solid var(--crimson);
+  background: var(--parchment);
+  flex-shrink: 0;
+}
+
+.dossier-drawer__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.dossier-drawer__close {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(140, 28, 24, 0.42);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dossier-drawer__close:hover {
+  background: var(--crimson);
+  color: var(--parchment);
+}
+
+.dossier-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.25rem, 3.5vw, 2.25rem) 3rem;
+}
+
+.drawer-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--crimson);
+}
+
+.drawer-lead {
+  margin: 0 0 2rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--sepia);
+}
+
+.drawer-section {
+  padding-top: 1.6rem;
+  margin-top: 1.6rem;
+  border-top: 1px solid rgba(140, 28, 24, 0.28);
+}
+
+.drawer-section__label {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.drawer-section__text {
+  margin: 0 0 1rem;
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+.drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.drawer-card {
+  border: 1px solid rgba(140, 28, 24, 0.28);
+  padding: 0.9rem 1rem;
+  background: rgba(234, 224, 203, 0.35);
+}
+
+.drawer-card__title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.drawer-card__role {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.drawer-card__desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--sepia);
+}
+
+.drawer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.drawer-list li {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--crimson);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.drawer-languages {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+body.drawer-open {
+  overflow: hidden;
 }
 
 /* ==========================================================================
@@ -1449,8 +1705,13 @@ button {
   }
 
   .masthead__link:nth-child(3),
+  .masthead__link:nth-child(4),
   .masthead__link:nth-child(5) {
     display: none;
+  }
+
+  .drawer-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero__eyebrow-top {
