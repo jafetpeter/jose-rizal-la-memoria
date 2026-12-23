@@ -1269,6 +1269,7 @@ const I18N = {
     timelineTitles: ['Calamba Awakening', 'First Voyage to Europe', 'Noli Me Tángere in Berlin', 'Four Years in Dapitan', 'Dawn at Bagumbayan'],
     codaSub: 'To die is to rest — and in remembering, a nation stays awake.',
     footerNote: 'A tribute to Dr. José Protacio Rizal (1861–1896) for the Filipino people.',
+    creditPrefix: 'Designed & built by',
     backTop: 'Back to Top ↑',
   },
   fil: {
@@ -1297,6 +1298,7 @@ const I18N = {
     timelineTitles: ['Paggising sa Calamba', 'Unang Paglalakbay sa Europa', 'Noli Me Tángere sa Berlin', 'Apat na Taon sa Dapitan', 'Bukang-liwayway sa Bagumbayan'],
     codaSub: 'Ang mamatay ay ang magpahinga — at sa pag-alala, nananatiling gising ang bayan.',
     footerNote: 'Isang pagpupugay kay Dr. José Protacio Rizal (1861–1896) para sa sambayanang Pilipino.',
+    creditPrefix: 'Dinisenyo at binuo ni',
     backTop: 'Bumalik sa Itaas ↑',
   },
 };
@@ -1363,9 +1365,11 @@ function applyLanguage(lang) {
 
   const cs = document.querySelector('.legacy-coda__sub');
   const fn = document.querySelector('.final-footer__note');
+  const fc = document.getElementById('footerCreditPrefix');
   const ft = document.querySelector('.final-footer__top');
   if (cs) cs.textContent = t.codaSub;
   if (fn) fn.textContent = t.footerNote;
+  if (fc) fc.textContent = t.creditPrefix;
   if (ft) ft.textContent = t.backTop;
 
   if (activeDossierKey) renderDrawerContent(activeDossierKey);
@@ -1377,3 +1381,9 @@ if (langToggle) {
     playTick(700, 0.04);
   });
 }
+
+console.log(
+  '%c LA MEMORIA %c Crafted by Japit — https://github.com/jafetpeter ',
+  'background:#8C1C18;color:#F5EFE2;font-weight:700;padding:3px 7px;letter-spacing:0.12em;',
+  'background:#160505;color:#D4A853;padding:3px 7px;'
+);

@@ -1629,6 +1629,30 @@ body.drawer-open {
   margin-right: 0.85rem;
 }
 
+.final-footer__credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: rgba(242, 236, 225, 0.58);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.final-footer__author {
+  color: var(--gold);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.42);
+  padding-bottom: 1px;
+}
+
+.final-footer__repo {
+  color: var(--linen);
+  border-bottom: 1px solid rgba(242, 236, 225, 0.35);
+  padding-bottom: 1px;
+}
+
 .final-footer__top {
   text-transform: uppercase;
   letter-spacing: 0.16em;
